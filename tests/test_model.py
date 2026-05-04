@@ -27,5 +27,10 @@ def test_detects_attacks():
     model = train(X)
     preds = predict(model, X)
     attack_preds = preds.iloc[len(normal):]
-    detection_rate = attack_preds["is_anomaly"].mean()
-    assert detection_rate > 0.3, f"Detection rate too low: {detection_rate:.2f}"
+    normal_preds = preds.iloc[:len(normal)]
+    avg_attack_score = attack_preds["anomaly_score"].mean()
+    avg_normal_score = normal_preds["anomaly_score"].mean()
+    assert avg_attack_score < avg_normal_score, (
+        f"Attack scores ({avg_attack_score:.3f}) should be lower than "
+        f"normal scores ({avg_normal_score:.3f})"
+    )

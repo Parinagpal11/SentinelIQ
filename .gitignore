@@ -1,13 +1,29 @@
-.env
+# Python
 __pycache__/
-*.pyc
-*.pyo
-.DS_Store
-venv/
-.venv/
+*.py[cod]
+*.so
 *.egg-info/
-dist/
-build/
-.pytest_cache/
-feedback/feedback_store.csv
-data/
+.env
+venv/
+env/
+
+# Data
+*.log
+*.csv
+*.db
+*.sqlite
+raw_logs/
+models/*.pkl
+
+# AWS credentials
+.aws/
+credentials
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

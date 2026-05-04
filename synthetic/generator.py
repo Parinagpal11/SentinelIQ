@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 import random
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone, timezone
 from faker import Faker
 
 fake = Faker()
@@ -18,7 +18,7 @@ def _ts(base: datetime, offset_minutes: float = 0) -> str:
     return (base + timedelta(minutes=offset_minutes)).isoformat() + "Z"
 
 def generate_normal(n: int = 500) -> pd.DataFrame:
-    base = datetime.utcnow() - timedelta(hours=2)
+    base = datetime.now(timezone.utc) - timedelta(hours=2)
     rows = []
     for i in range(n):
         rows.append({
@@ -42,7 +42,7 @@ def generate_normal(n: int = 500) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 def generate_attack(attack_type: str, n: int = 30) -> pd.DataFrame:
-    base = datetime.utcnow()
+    base = datetime.now(timezone.utc)
     rows = []
 
     if attack_type == "port_scan":
@@ -67,7 +67,7 @@ def generate_attack(attack_type: str, n: int = 30) -> pd.DataFrame:
             })
 
     elif attack_type == "brute_force_ssh":
-        target = _random_ip(True)
+        target   = _random_ip(True)
         attacker = _random_ip(False)
         for i in range(n):
             rows.append({
